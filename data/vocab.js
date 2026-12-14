@@ -1,0 +1,476 @@
+// مكتبة المفردات العامة والصيدلانية.
+// صف الكلمة: [fr, ar, ipa, pos, g, pl, exFr, exAr, extra]
+// pos: n اسم، v فعل، adj صفة، adv ظرف، expr عبارة. g: m مذكر، f مؤنث، mf كلاهما.
+// pl: '' جمع تلقائي، '=' لا يتغير، أو صيغة صريحة. extra: {fem, tr}
+
+export const TOPICS = {
+  salutations: { ar: 'التحية والتعارف', fr: 'Salutations', domain: 'general' },
+  personnes: { ar: 'الناس والعائلة', fr: 'Les personnes', domain: 'general' },
+  temps: { ar: 'الزمن', fr: 'Le temps', domain: 'general' },
+  ville: { ar: 'المدينة والمواصلات', fr: 'Ville et transports', domain: 'general' },
+  nourriture: { ar: 'الطعام والمطعم', fr: 'Nourriture', domain: 'general' },
+  achats: { ar: 'التسوق والمال', fr: 'Achats et argent', domain: 'general' },
+  travail: { ar: 'العمل', fr: 'Le travail', domain: 'general' },
+  administration: { ar: 'الإدارة والبنك', fr: 'Administration et banque', domain: 'general' },
+  telephone: { ar: 'الهاتف', fr: 'Le téléphone', domain: 'general' },
+  voyage: { ar: 'السفر', fr: 'Le voyage', domain: 'general' },
+  adjectifs: { ar: 'صفات شائعة', fr: 'Adjectifs', domain: 'general' },
+  couleurs: { ar: 'الألوان', fr: 'Les couleurs', domain: 'general' },
+  verbes: { ar: 'أفعال أساسية', fr: 'Verbes', domain: 'general' },
+  corps: { ar: 'أعضاء الجسم', fr: 'Le corps', domain: 'pharma' },
+  symptomes: { ar: 'الأعراض', fr: 'Les symptômes', domain: 'pharma' },
+  maladies: { ar: 'أمراض شائعة', fr: 'Les maladies', domain: 'pharma' },
+  formes: { ar: 'الأشكال الدوائية', fr: 'Formes galéniques', domain: 'pharma' },
+  ordonnance: { ar: 'الوصفة والدواء', fr: "L'ordonnance", domain: 'pharma' },
+  unites: { ar: 'الوحدات والتركيز', fr: 'Unités et concentration', domain: 'pharma' },
+  posologie: { ar: 'الجرعات وطرق الاستعمال', fr: 'Posologie et voies', domain: 'pharma' },
+  precautions: { ar: 'موانع الاستعمال والتحذيرات', fr: 'Précautions', domain: 'pharma' },
+  conservation: { ar: 'التخزين والصلاحية', fr: 'Conservation', domain: 'pharma' },
+  comptoir: { ar: 'التواصل مع الزبائن', fr: 'Au comptoir', domain: 'pharma' },
+  stock: { ar: 'الموردون والفواتير والمخزون', fr: 'Fournisseurs et stock', domain: 'pharma' },
+};
+
+const rows = [];
+const G = (topic, level, list) => list.forEach((r) => rows.push({
+  fr: r[0], ar: r[1], ipa: r[2], pos: r[3], g: r[4] || '', pl: r[5] || '', ex: r[6] || '', exAr: r[7] || '', ...(r[8] || {}), topic, level,
+}));
+
+G('salutations', 'pre', [
+  ["bonjour", "صباح الخير / مرحبًا", "bɔ̃.ʒuʁ", "expr", "", "", "Bonjour, madame.", "صباح الخير يا سيدتي.", { tr: "بونجوغ" }],
+  ["bonsoir", "مساء الخير", "bɔ̃.swaʁ", "expr", "", "", "Bonsoir, monsieur.", "مساء الخير يا سيدي.", { tr: "بونسواغ" }],
+  ["salut", "أهلًا (بين الأصدقاء)", "sa.ly", "expr", "", "", "Salut, ça va ?", "أهلًا، كيف الحال؟", { tr: "سالو" }],
+  ["au revoir", "مع السلامة", "o ʁə.vwaʁ", "expr", "", "", "Merci, au revoir !", "شكرًا، مع السلامة!", { tr: "أو غُڤواغ" }],
+  ["merci", "شكرًا", "mɛʁ.si", "expr", "", "", "Merci, monsieur.", "شكرًا يا سيدي.", { tr: "مِغسي" }],
+  ["merci beaucoup", "شكرًا جزيلًا", "mɛʁ.si bo.ku", "expr", "", "", "Merci beaucoup pour votre aide.", "شكرًا جزيلًا على مساعدتك.", { tr: "مِغسي بوكو" }],
+  ["s'il vous plaît", "من فضلك (رسمي)", "sil vu plɛ", "expr", "", "", "Un sirop, s'il vous plaît.", "شرابًا، من فضلك.", { tr: "سيل ڤو پليه" }],
+  ["excusez-moi", "اعذرني / عفوًا", "ɛk.sky.ze mwa", "expr", "", "", "Excusez-moi, où est la banque ?", "عفوًا، أين البنك؟", { tr: "إِكسكوزيه موا" }],
+  ["pardon", "المعذرة", "paʁ.dɔ̃", "expr", "", "", "Pardon, je suis en retard.", "المعذرة، تأخرت.", { tr: "پاغدون" }],
+  ["oui", "نعم", "wi", "expr", "", "", "Oui, bien sûr.", "نعم، بالتأكيد.", { tr: "وي" }],
+  ["non", "لا", "nɔ̃", "expr", "", "", "Non, merci.", "لا، شكرًا.", { tr: "نون" }],
+  ["de rien", "عفوًا (ردًّا على الشكر)", "də ʁjɛ̃", "expr", "", "", "— Merci ! — De rien.", "— شكرًا! — عفوًا.", { tr: "دُ غيان" }],
+  ["enchanté", "تشرّفنا", "ɑ̃.ʃɑ̃.te", "expr", "", "", "Enchanté, je m'appelle Ahmed.", "تشرّفنا، اسمي أحمد.", { fem: "enchantée", tr: "آنشانتيه" }],
+  ["à bientôt", "إلى اللقاء قريبًا", "a bjɛ̃.to", "expr", "", "", "Bonne journée, à bientôt !", "يومًا سعيدًا، إلى اللقاء!", { tr: "آ بيانتو" }],
+  ["bonne journée", "يومًا سعيدًا", "bɔn ʒuʁ.ne", "expr", "", "", "Merci, bonne journée !", "شكرًا، يومًا سعيدًا!", { tr: "بون جوغنيه" }],
+  ["Comment allez-vous ?", "كيف حالك؟ (رسمي)", "kɔ.mɑ̃.t‿a.le vu", "expr", "", "", "Bonjour docteur, comment allez-vous ?", "صباح الخير يا دكتور، كيف حالك؟", { tr: "كومان تاليه ڤو" }],
+  ["Ça va ?", "كيف الحال؟", "sa va", "expr", "", "", "Ça va ? — Ça va bien, merci.", "كيف الحال؟ — بخير، شكرًا.", { tr: "سا ڤا" }],
+  ["Je m'appelle…", "اسمي…", "ʒə ma.pɛl", "expr", "", "", "Je m'appelle Mariem.", "اسمي مريم.", { tr: "ژُ ماپيل" }],
+]);
+
+G('personnes', 'a1', [
+  ["homme", "رجل", "ɔm", "n", "m", "", "Cet homme attend son médicament.", "هذا الرجل ينتظر دواءه."],
+  ["femme", "امرأة / زوجة", "fam", "n", "f", "", "Ma femme travaille à la banque.", "زوجتي تعمل في البنك."],
+  ["enfant", "طفل / طفلة", "ɑ̃.fɑ̃", "n", "mf", "", "Ils ont trois enfants.", "لديهم ثلاثة أطفال."],
+  ["ami", "صديق", "a.mi", "n", "m", "", "C'est mon ami Sidi.", "هذا صديقي سيدي.", { fem: "amie" }],
+  ["famille", "عائلة", "fa.mij", "n", "f", "", "Ma famille habite à Rosso.", "عائلتي تسكن في روصو."],
+  ["père", "أب", "pɛʁ", "n", "m", "", "Mon père est commerçant.", "أبي تاجر."],
+  ["mère", "أم", "mɛʁ", "n", "f", "", "Ma mère prépare le thé.", "أمي تحضّر الشاي."],
+  ["frère", "أخ", "fʁɛʁ", "n", "m", "", "J'ai deux frères.", "لدي أخوان."],
+  ["sœur", "أخت", "sœʁ", "n", "f", "", "Ma sœur est infirmière.", "أختي ممرضة."],
+  ["fils", "ابن", "fis", "n", "m", "=", "Son fils a cinq ans.", "ابنه عمره خمس سنوات."],
+  ["fille", "بنت / ابنة", "fij", "n", "f", "", "Leur fille va à l'école.", "ابنتهم تذهب إلى المدرسة."],
+  ["mari", "زوج", "ma.ʁi", "n", "m", "", "Son mari est médecin.", "زوجها طبيب."],
+  ["collègue", "زميل / زميلة", "kɔ.lɛɡ", "n", "mf", "", "Ma collègue arrive à neuf heures.", "زميلتي تصل في التاسعة."],
+  ["client", "زبون", "kli.jɑ̃", "n", "m", "", "Le client attend au comptoir.", "الزبون ينتظر عند الطاولة.", { fem: "cliente" }],
+  ["patient", "مريض (عند الطبيب)", "pa.sjɑ̃", "n", "m", "", "Le patient a une ordonnance.", "المريض لديه وصفة.", { fem: "patiente" }],
+  ["voisin", "جار", "vwa.zɛ̃", "n", "m", "", "Mon voisin est très gentil.", "جاري لطيف جدًا.", { fem: "voisine" }],
+  ["monsieur", "سيد", "mə.sjø", "n", "m", "messieurs", "Bonjour monsieur, je peux vous aider ?", "صباح الخير يا سيدي، هل أساعدك؟"],
+  ["madame", "سيدة", "ma.dam", "n", "f", "mesdames", "Voici votre monnaie, madame.", "تفضلي الباقي يا سيدتي."],
+]);
+
+G('temps', 'a1', [
+  ["jour", "يوم", "ʒuʁ", "n", "m", "", "Je travaille six jours par semaine.", "أعمل ستة أيام في الأسبوع."],
+  ["semaine", "أسبوع", "sə.mɛn", "n", "f", "", "La semaine prochaine, je suis en congé.", "الأسبوع القادم أنا في إجازة."],
+  ["mois", "شهر", "mwa", "n", "m", "=", "Le loyer est payé chaque mois.", "يُدفع الإيجار كل شهر."],
+  ["an", "سنة (في العدّ)", "ɑ̃", "n", "m", "", "J'ai trente ans.", "عمري ثلاثون سنة."],
+  ["année", "سنة / عام", "a.ne", "n", "f", "", "Bonne année !", "سنة سعيدة!"],
+  ["matin", "صباح", "ma.tɛ̃", "n", "m", "", "Je prends le thé le matin.", "أشرب الشاي في الصباح."],
+  ["après-midi", "بعد الظهر", "a.pʁɛ.mi.di", "n", "m", "=", "La pharmacie ferme à 13 h l'après-midi.", "تغلق الصيدلية في الواحدة بعد الظهر."],
+  ["soir", "مساء", "swaʁ", "n", "m", "", "Je rentre tard le soir.", "أعود متأخرًا في المساء."],
+  ["nuit", "ليل / ليلة", "nɥi", "n", "f", "", "La pharmacie de garde est ouverte la nuit.", "صيدلية المناوبة مفتوحة ليلًا."],
+  ["aujourd'hui", "اليوم", "o.ʒuʁ.dɥi", "adv", "", "", "Aujourd'hui, il fait très chaud.", "الجو حار جدًا اليوم."],
+  ["demain", "غدًا", "də.mɛ̃", "adv", "", "", "Revenez demain, s'il vous plaît.", "عُد غدًا من فضلك."],
+  ["hier", "أمس", "jɛʁ", "adv", "", "", "Hier, j'ai reçu la livraison.", "أمس استلمت الطلبية."],
+  ["maintenant", "الآن", "mɛ̃t.nɑ̃", "adv", "", "", "Je n'ai pas le temps maintenant.", "ليس لدي وقت الآن."],
+  ["heure", "ساعة", "œʁ", "n", "f", "", "Le rendez-vous est dans une heure.", "الموعد بعد ساعة."],
+  ["minute", "دقيقة", "mi.nyt", "n", "f", "", "Attendez cinq minutes, s'il vous plaît.", "انتظر خمس دقائق من فضلك."],
+]);
+
+G('ville', 'a1', [
+  ["ville", "مدينة", "vil", "n", "f", "", "Nouakchott est une grande ville.", "نواكشوط مدينة كبيرة."],
+  ["rue", "شارع", "ʁy", "n", "f", "", "La pharmacie est dans cette rue.", "الصيدلية في هذا الشارع."],
+  ["marché", "سوق", "maʁ.ʃe", "n", "m", "", "Je vais au marché Capitale.", "أذهب إلى سوق العاصمة."],
+  ["banque", "بنك", "bɑ̃k", "n", "f", "", "La banque ouvre à huit heures.", "يفتح البنك في الثامنة."],
+  ["hôpital", "مستشفى", "ɔ.pi.tal", "n", "m", "hôpitaux", "L'hôpital est près d'ici.", "المستشفى قريب من هنا."],
+  ["école", "مدرسة", "e.kɔl", "n", "f", "", "L'école est fermée le vendredi.", "المدرسة مغلقة يوم الجمعة."],
+  ["mosquée", "مسجد", "mɔs.ke", "n", "f", "", "La mosquée est à côté du marché.", "المسجد بجانب السوق."],
+  ["maison", "بيت", "mɛ.zɔ̃", "n", "f", "", "Je rentre à la maison.", "أعود إلى البيت."],
+  ["taxi", "سيارة أجرة", "tak.si", "n", "m", "", "Je prends un taxi pour aller au travail.", "آخذ سيارة أجرة للذهاب إلى العمل."],
+  ["voiture", "سيارة", "vwa.tyʁ", "n", "f", "", "Sa voiture est en panne.", "سيارته معطلة."],
+  ["bus", "حافلة", "bys", "n", "m", "=", "Le bus passe toutes les vingt minutes.", "تمر الحافلة كل عشرين دقيقة."],
+  ["aéroport", "مطار", "a.e.ʁɔ.pɔʁ", "n", "m", "", "L'aéroport est loin du centre-ville.", "المطار بعيد عن وسط المدينة."],
+  ["arrêt", "موقف", "a.ʁɛ", "n", "m", "", "Descendez au prochain arrêt.", "انزل في الموقف القادم."],
+  ["carrefour", "مفترق طرق", "kaʁ.fuʁ", "n", "m", "", "Tournez à droite au carrefour.", "انعطف يمينًا عند المفترق."],
+  ["à droite", "على اليمين", "a dʁwat", "expr", "", "", "La pharmacie est à droite.", "الصيدلية على اليمين."],
+  ["à gauche", "على اليسار", "a ɡoʃ", "expr", "", "", "Tournez à gauche après la banque.", "انعطف يسارًا بعد البنك."],
+  ["tout droit", "مباشرة إلى الأمام", "tu dʁwa", "expr", "", "", "Allez tout droit jusqu'au marché.", "اذهب مباشرة حتى السوق."],
+  ["loin", "بعيد", "lwɛ̃", "adv", "", "", "C'est loin d'ici ?", "هل هو بعيد من هنا؟"],
+  ["près", "قريب", "pʁɛ", "adv", "", "", "C'est tout près, à deux minutes.", "إنه قريب جدًا، على بعد دقيقتين."],
+]);
+
+G('nourriture', 'a1', [
+  ["eau", "ماء", "o", "n", "f", "eaux", "Une bouteille d'eau, s'il vous plaît.", "قارورة ماء من فضلك."],
+  ["pain", "خبز", "pɛ̃", "n", "m", "", "J'achète du pain le matin.", "أشتري الخبز في الصباح."],
+  ["riz", "أرز", "ʁi", "n", "m", "=", "Le riz au poisson est délicieux.", "الأرز بالسمك لذيذ."],
+  ["poisson", "سمك", "pwa.sɔ̃", "n", "m", "", "Le poisson de Nouadhibou est très frais.", "سمك نواذيبو طازج جدًا."],
+  ["viande", "لحم", "vjɑ̃d", "n", "f", "", "La viande de chameau est appréciée.", "لحم الإبل محبوب."],
+  ["poulet", "دجاج", "pu.lɛ", "n", "m", "", "Je voudrais du poulet avec du riz.", "أريد دجاجًا مع الأرز."],
+  ["lait", "حليب", "lɛ", "n", "m", "", "Le lait de chamelle est riche.", "حليب الناقة غني."],
+  ["thé", "شاي", "te", "n", "m", "", "On boit trois verres de thé.", "نشرب ثلاثة كؤوس من الشاي."],
+  ["café", "قهوة", "ka.fe", "n", "m", "", "Un café sans sucre, s'il vous plaît.", "قهوة بلا سكر من فضلك."],
+  ["sucre", "سكر", "sykʁ", "n", "m", "", "Ce sirop contient du sucre.", "هذا الشراب يحتوي على السكر."],
+  ["sel", "ملح", "sɛl", "n", "m", "", "Le médecin a dit : moins de sel.", "قال الطبيب: ملح أقل."],
+  ["datte", "تمرة", "dat", "n", "f", "", "Les dattes de l'Adrar sont célèbres.", "تمور آدرار مشهورة."],
+  ["légume", "خضار", "le.ɡym", "n", "m", "", "Mangez des légumes chaque jour.", "كُل الخضار كل يوم."],
+  ["fruit", "فاكهة", "fʁɥi", "n", "m", "", "Ce fruit est très sucré.", "هذه الفاكهة حلوة جدًا."],
+  ["repas", "وجبة", "ʁə.pa", "n", "m", "=", "Prenez ce médicament après le repas.", "خذ هذا الدواء بعد الوجبة."],
+  ["addition", "الحساب (في المطعم)", "a.di.sjɔ̃", "n", "f", "", "L'addition, s'il vous plaît.", "الحساب من فضلك."],
+  ["menu", "قائمة الطعام", "mə.ny", "n", "m", "", "Je peux voir le menu ?", "هل يمكنني رؤية قائمة الطعام؟"],
+  ["serveur", "نادل", "sɛʁ.vœʁ", "n", "m", "", "Le serveur apporte les plats.", "النادل يحضر الأطباق.", { fem: "serveuse" }],
+]);
+
+G('achats', 'a1', [
+  ["argent", "مال / نقود", "aʁ.ʒɑ̃", "n", "m", "=", "Je n'ai pas assez d'argent.", "ليس لدي مال كافٍ."],
+  ["prix", "سعر", "pʁi", "n", "m", "=", "Quel est le prix de ce sirop ?", "ما سعر هذا الشراب؟"],
+  ["ouguiya", "أوقية (عملة موريتانيا)", "u.ɡi.ja", "n", "f", "", "Ça coûte cinq cents ouguiyas.", "ثمنه خمسمئة أوقية."],
+  ["magasin", "متجر", "ma.ɡa.zɛ̃", "n", "m", "", "Le magasin ferme à vingt heures.", "يغلق المتجر في الثامنة مساءً."],
+  ["boutique", "دكان", "bu.tik", "n", "f", "", "Il y a une boutique au coin de la rue.", "هناك دكان عند زاوية الشارع."],
+  ["monnaie", "الباقي / الفكّة", "mɔ.nɛ", "n", "f", "", "Je n'ai pas de monnaie.", "ليس لدي فكّة."],
+  ["carte bancaire", "بطاقة بنكية", "kaʁt bɑ̃.kɛʁ", "n", "f", "cartes bancaires", "Vous acceptez la carte bancaire ?", "هل تقبلون البطاقة البنكية؟"],
+  ["reçu", "إيصال", "ʁə.sy", "n", "m", "", "Gardez votre reçu.", "احتفظ بإيصالك."],
+  ["espèces", "نقدًا (نقود ورقية)", "ɛs.pɛs", "n", "f", "=", "Je paie en espèces.", "أدفع نقدًا.", { plOnly: true }],
+  ["Combien ça coûte ?", "بكم هذا؟", "kɔ̃.bjɛ̃ sa kut", "expr", "", "", "Combien ça coûte, cette crème ?", "بكم هذا الكريم؟"],
+  ["kilo", "كيلو", "ki.lo", "n", "m", "", "Un kilo de riz, s'il vous plaît.", "كيلو أرز من فضلك."],
+  ["cher", "غالٍ", "ʃɛʁ", "adj", "", "", "C'est trop cher pour moi.", "هذا غالٍ جدًا بالنسبة لي.", { fem: "chère" }],
+  ["pas cher", "رخيص", "pa ʃɛʁ", "expr", "", "", "Le générique n'est pas cher.", "الدواء الجنيس ليس غاليًا."],
+]);
+
+G('travail', 'a1', [
+  ["travail", "عمل", "tʁa.vaj", "n", "m", "travaux", "Mon travail commence à huit heures.", "يبدأ عملي في الثامنة."],
+  ["bureau", "مكتب", "by.ʁo", "n", "m", "bureaux", "Le directeur est dans son bureau.", "المدير في مكتبه."],
+  ["directeur", "مدير", "di.ʁɛk.tœʁ", "n", "m", "", "Je dois parler au directeur.", "يجب أن أتحدث مع المدير.", { fem: "directrice" }],
+  ["réunion", "اجتماع", "ʁe.y.njɔ̃", "n", "f", "", "La réunion est à dix heures.", "الاجتماع في العاشرة."],
+  ["horaire", "مواعيد العمل", "ɔ.ʁɛʁ", "n", "m", "", "Quels sont vos horaires ?", "ما هي مواعيد عملكم؟"],
+  ["contrat", "عقد", "kɔ̃.tʁa", "n", "m", "", "J'ai signé le contrat hier.", "وقّعت العقد أمس."],
+  ["salaire", "راتب", "sa.lɛʁ", "n", "m", "", "Le salaire est versé à la fin du mois.", "يُصرف الراتب في آخر الشهر."],
+  ["congé", "إجازة", "kɔ̃.ʒe", "n", "m", "", "Je suis en congé la semaine prochaine.", "أنا في إجازة الأسبوع القادم."],
+]);
+
+G('administration', 'a2', [
+  ["carte d'identité", "بطاقة التعريف", "kaʁt di.dɑ̃.ti.te", "n", "f", "cartes d'identité", "Votre carte d'identité, s'il vous plaît.", "بطاقة تعريفك من فضلك."],
+  ["passeport", "جواز سفر", "pas.pɔʁ", "n", "m", "", "Mon passeport expire en mars.", "ينتهي جوازي في مارس."],
+  ["formulaire", "استمارة", "fɔʁ.my.lɛʁ", "n", "m", "", "Remplissez ce formulaire.", "املأ هذه الاستمارة."],
+  ["signature", "توقيع", "si.ɲa.tyʁ", "n", "f", "", "Votre signature ici, s'il vous plaît.", "توقيعك هنا من فضلك."],
+  ["dossier", "ملف", "do.sje", "n", "m", "", "Votre dossier est complet.", "ملفك مكتمل."],
+  ["rendez-vous", "موعد", "ʁɑ̃.de.vu", "n", "m", "=", "J'ai un rendez-vous à la mairie.", "لدي موعد في البلدية."],
+  ["compte", "حساب", "kɔ̃t", "n", "m", "", "Je voudrais ouvrir un compte.", "أريد فتح حساب."],
+  ["virement", "تحويل بنكي", "viʁ.mɑ̃", "n", "m", "", "J'ai fait le virement ce matin.", "أجريت التحويل هذا الصباح."],
+  ["solde", "رصيد", "sɔld", "n", "m", "", "Je vérifie mon solde sur l'application.", "أتحقق من رصيدي في التطبيق."],
+  ["code", "رمز", "kɔd", "n", "m", "", "Ne donnez jamais votre code.", "لا تعطِ رمزك لأحد أبدًا."],
+  ["mot de passe", "كلمة السر", "mo d(ə) pas", "n", "m", "mots de passe", "J'ai oublié mon mot de passe.", "نسيت كلمة السر."],
+  ["application", "تطبيق", "a.pli.ka.sjɔ̃", "n", "f", "", "Je paie avec l'application de la banque.", "أدفع بتطبيق البنك."],
+  ["paiement", "دفع", "pɛ.mɑ̃", "n", "m", "", "Le paiement est validé.", "تم تأكيد الدفع."],
+  ["retrait", "سحب", "ʁə.tʁɛ", "n", "m", "", "Je fais un retrait au distributeur.", "أسحب من الصراف الآلي."],
+]);
+
+G('telephone', 'a1', [
+  ["téléphone", "هاتف", "te.le.fɔn", "n", "m", "", "Mon téléphone n'a plus de batterie.", "هاتفي نفدت بطاريته."],
+  ["numéro", "رقم", "ny.me.ʁo", "n", "m", "", "Quel est votre numéro de téléphone ?", "ما رقم هاتفك؟"],
+  ["message", "رسالة", "me.saʒ", "n", "m", "", "Je vous envoie un message.", "سأرسل لك رسالة."],
+  ["Allô ?", "ألو؟", "a.lo", "expr", "", "", "Allô ? Pharmacie Al Amal, bonjour.", "ألو؟ صيدلية الأمل، صباح الخير."],
+  ["Ne quittez pas.", "ابقَ على الخط.", "nə ki.te pa", "expr", "", "", "Ne quittez pas, je vérifie.", "ابقَ على الخط، سأتحقق."],
+  ["rappeler", "يعاود الاتصال", "ʁa.ple", "v", "", "", "Je vous rappelle dans dix minutes.", "سأعاود الاتصال بك بعد عشر دقائق."],
+  ["occupé", "مشغول", "ɔ.ky.pe", "adj", "", "", "La ligne est occupée.", "الخط مشغول.", { fem: "occupée" }],
+]);
+
+G('voyage', 'a2', [
+  ["voyage", "سفر / رحلة", "vwa.jaʒ", "n", "m", "", "Bon voyage !", "رحلة سعيدة!"],
+  ["billet", "تذكرة", "bi.jɛ", "n", "m", "", "J'ai acheté mon billet pour Dakar.", "اشتريت تذكرتي إلى داكار."],
+  ["valise", "حقيبة سفر", "va.liz", "n", "f", "", "Ma valise est trop lourde.", "حقيبتي ثقيلة جدًا."],
+  ["hôtel", "فندق", "o.tɛl", "n", "m", "", "L'hôtel est près de la plage.", "الفندق قريب من الشاطئ."],
+  ["réservation", "حجز", "ʁe.zɛʁ.va.sjɔ̃", "n", "f", "", "J'ai une réservation au nom de Diallo.", "لدي حجز باسم ديالو."],
+  ["vol", "رحلة جوية", "vɔl", "n", "m", "", "Le vol est retardé d'une heure.", "الرحلة متأخرة ساعة."],
+  ["départ", "مغادرة", "de.paʁ", "n", "m", "", "Le départ est à six heures.", "المغادرة في السادسة."],
+  ["arrivée", "وصول", "a.ʁi.ve", "n", "f", "", "L'heure d'arrivée est 14 h 20.", "موعد الوصول 14:20."],
+  ["douane", "جمارك", "dwan", "n", "f", "", "Passez à la douane, s'il vous plaît.", "مرّ على الجمارك من فضلك."],
+]);
+
+G('adjectifs', 'a1', [
+  ["grand", "كبير / طويل", "ɡʁɑ̃", "adj", "", "", "C'est une grande pharmacie.", "إنها صيدلية كبيرة.", { fem: "grande" }],
+  ["petit", "صغير", "pə.ti", "adj", "", "", "Je voudrais une petite boîte.", "أريد علبة صغيرة.", { fem: "petite" }],
+  ["bon", "جيد", "bɔ̃", "adj", "", "", "C'est une bonne idée.", "إنها فكرة جيدة.", { fem: "bonne" }],
+  ["mauvais", "سيئ", "mɔ.vɛ", "adj", "", "", "Il fait mauvais aujourd'hui.", "الطقس سيئ اليوم.", { fem: "mauvaise" }],
+  ["nouveau", "جديد", "nu.vo", "adj", "", "nouveaux", "C'est un nouveau médicament.", "إنه دواء جديد.", { fem: "nouvelle" }],
+  ["chaud", "حار / ساخن", "ʃo", "adj", "", "", "Le thé est très chaud.", "الشاي ساخن جدًا.", { fem: "chaude" }],
+  ["froid", "بارد", "fʁwa", "adj", "", "", "Conservez au froid.", "يُحفظ في البرد.", { fem: "froide" }],
+  ["facile", "سهل", "fa.sil", "adj", "", "", "Cet exercice est facile.", "هذا التمرين سهل."],
+  ["difficile", "صعب", "di.fi.sil", "adj", "", "", "Le français n'est pas si difficile.", "الفرنسية ليست صعبة إلى هذا الحد."],
+  ["ouvert", "مفتوح", "u.vɛʁ", "adj", "", "", "La pharmacie est ouverte le dimanche ?", "هل الصيدلية مفتوحة يوم الأحد؟", { fem: "ouverte" }],
+  ["fermé", "مغلق", "fɛʁ.me", "adj", "", "", "La banque est fermée.", "البنك مغلق.", { fem: "fermée" }],
+  ["malade", "مريض", "ma.lad", "adj", "", "", "Mon fils est malade.", "ابني مريض."],
+  ["fatigué", "متعب", "fa.ti.ɡe", "adj", "", "", "Je suis très fatigué ce soir.", "أنا متعب جدًا هذا المساء.", { fem: "fatiguée" }],
+  ["content", "مسرور", "kɔ̃.tɑ̃", "adj", "", "", "Le client est content.", "الزبون مسرور.", { fem: "contente" }],
+  ["rapide", "سريع", "ʁa.pid", "adj", "", "", "La livraison est rapide.", "التوصيل سريع."],
+]);
+
+G('couleurs', 'a1', [
+  ["blanc", "أبيض", "blɑ̃", "adj", "", "", "Une boîte blanche et rouge.", "علبة بيضاء وحمراء.", { fem: "blanche" }],
+  ["noir", "أسود", "nwaʁ", "adj", "", "", "Un stylo noir, s'il vous plaît.", "قلم أسود من فضلك.", { fem: "noire" }],
+  ["rouge", "أحمر", "ʁuʒ", "adj", "", "", "Le comprimé est rouge.", "القرص أحمر."],
+  ["vert", "أخضر", "vɛʁ", "adj", "", "", "La croix de la pharmacie est verte.", "صليب الصيدلية أخضر.", { fem: "verte" }],
+  ["bleu", "أزرق", "blø", "adj", "", "", "Le flacon est bleu.", "القارورة زرقاء.", { fem: "bleue" }],
+  ["jaune", "أصفر", "ʒon", "adj", "", "", "Les gélules sont jaunes.", "الكبسولات صفراء."],
+]);
+
+G('verbes', 'a1', [
+  ["être", "يكون", "ɛtʁ", "v", "", "", "Je suis pharmacien.", "أنا صيدلي."],
+  ["avoir", "يملك / لديه", "a.vwaʁ", "v", "", "", "J'ai une question.", "لدي سؤال."],
+  ["aller", "يذهب", "a.le", "v", "", "", "Je vais à la pharmacie.", "أذهب إلى الصيدلية."],
+  ["faire", "يفعل / يصنع", "fɛʁ", "v", "", "", "Je fais l'inventaire.", "أقوم بالجرد."],
+  ["parler", "يتكلم", "paʁ.le", "v", "", "", "Vous parlez arabe ?", "هل تتكلم العربية؟"],
+  ["travailler", "يعمل", "tʁa.va.je", "v", "", "", "Je travaille le samedi.", "أعمل يوم السبت."],
+  ["habiter", "يسكن", "a.bi.te", "v", "", "", "J'habite à Tevragh Zeina.", "أسكن في تفرغ زينة."],
+  ["manger", "يأكل", "mɑ̃.ʒe", "v", "", "", "Nous mangeons à midi.", "نأكل عند الظهر."],
+  ["boire", "يشرب", "bwaʁ", "v", "", "", "Buvez beaucoup d'eau.", "اشرب ماءً كثيرًا."],
+  ["prendre", "يأخذ", "pʁɑ̃dʁ", "v", "", "", "Je prends le bus.", "آخذ الحافلة."],
+  ["venir", "يأتي", "və.niʁ", "v", "", "", "Le fournisseur vient demain.", "المورّد يأتي غدًا."],
+  ["vouloir", "يريد", "vu.lwaʁ", "v", "", "", "Je voudrais un renseignement.", "أريد استفسارًا."],
+  ["pouvoir", "يستطيع", "pu.vwaʁ", "v", "", "", "Je peux vous aider ?", "هل أستطيع مساعدتك؟"],
+  ["comprendre", "يفهم", "kɔ̃.pʁɑ̃dʁ", "v", "", "", "Je ne comprends pas.", "لا أفهم."],
+  ["chercher", "يبحث", "ʃɛʁ.ʃe", "v", "", "", "Je cherche la rue de la mosquée.", "أبحث عن شارع المسجد."],
+  ["donner", "يعطي", "dɔ.ne", "v", "", "", "Donnez-moi votre ordonnance.", "أعطني وصفتك."],
+  ["ouvrir", "يفتح", "u.vʁiʁ", "v", "", "", "On ouvre à huit heures.", "نفتح في الثامنة."],
+  ["fermer", "يغلق", "fɛʁ.me", "v", "", "", "Fermez bien le flacon.", "أغلق القارورة جيدًا."],
+  ["payer", "يدفع", "pe.je", "v", "", "", "Je peux payer avec Bankily ?", "هل يمكنني الدفع بـ Bankily؟"],
+  ["acheter", "يشتري", "aʃ.te", "v", "", "", "J'achète des dattes.", "أشتري تمرًا."],
+  ["attendre", "ينتظر", "a.tɑ̃dʁ", "v", "", "", "Attendez ici, s'il vous plaît.", "انتظر هنا من فضلك."],
+  ["appeler", "يتصل / ينادي", "a.ple", "v", "", "", "J'appelle le fournisseur.", "أتصل بالمورّد."],
+]);
+
+// ——— المسار الصيدلاني ———
+G('corps', 'a1', [
+  ["tête", "رأس", "tɛt", "n", "f", "", "J'ai mal à la tête.", "عندي صداع (رأسي يؤلمني)."],
+  ["œil", "عين", "œj", "n", "m", "yeux", "Le collyre est pour les yeux.", "قطرة العين للعينين."],
+  ["oreille", "أذن", "ɔ.ʁɛj", "n", "f", "", "Mon fils a mal à l'oreille.", "ابني تؤلمه أذنه."],
+  ["nez", "أنف", "ne", "n", "m", "=", "J'ai le nez bouché.", "أنفي مسدود."],
+  ["bouche", "فم", "buʃ", "n", "f", "", "À prendre par la bouche.", "يؤخذ عن طريق الفم."],
+  ["dent", "سن", "dɑ̃", "n", "f", "", "J'ai mal aux dents.", "أسناني تؤلمني."],
+  ["gorge", "حلق", "ɡɔʁʒ", "n", "f", "", "J'ai mal à la gorge.", "حلقي يؤلمني."],
+  ["cou", "عنق", "ku", "n", "m", "", "J'ai une douleur au cou.", "عندي ألم في العنق."],
+  ["épaule", "كتف", "e.pol", "n", "f", "", "Appliquez la crème sur l'épaule.", "ضع الكريم على الكتف."],
+  ["bras", "ذراع", "bʁa", "n", "m", "=", "Il s'est cassé le bras.", "كُسرت ذراعه."],
+  ["main", "يد", "mɛ̃", "n", "f", "", "Lavez-vous les mains.", "اغسل يديك."],
+  ["doigt", "إصبع", "dwa", "n", "m", "", "Je me suis coupé le doigt.", "جرحت إصبعي."],
+  ["poitrine", "صدر", "pwa.tʁin", "n", "f", "", "Il a une douleur à la poitrine.", "لديه ألم في الصدر."],
+  ["ventre", "بطن", "vɑ̃tʁ", "n", "m", "", "L'enfant a mal au ventre.", "الطفل يؤلمه بطنه."],
+  ["estomac", "معدة", "ɛs.tɔ.ma", "n", "m", "", "À prendre l'estomac plein.", "يؤخذ والمعدة ممتلئة."],
+  ["dos", "ظهر", "do", "n", "m", "=", "J'ai mal au dos.", "ظهري يؤلمني."],
+  ["jambe", "ساق", "ʒɑ̃b", "n", "f", "", "Elle a les jambes lourdes.", "ساقاها ثقيلتان."],
+  ["genou", "ركبة", "ʒə.nu", "n", "m", "genoux", "Mon genou est gonflé.", "ركبتي منتفخة."],
+  ["pied", "قدم", "pje", "n", "m", "", "La crème est pour les pieds.", "الكريم للقدمين."],
+  ["peau", "جلد", "po", "n", "f", "peaux", "Cette crème est pour la peau sèche.", "هذا الكريم للبشرة الجافة."],
+  ["cœur", "قلب", "kœʁ", "n", "m", "", "Le cœur bat vite.", "القلب يخفق بسرعة."],
+  ["poumon", "رئة", "pu.mɔ̃", "n", "m", "", "L'asthme touche les poumons.", "الربو يصيب الرئتين."],
+  ["foie", "كبد", "fwa", "n", "m", "", "Ce médicament est éliminé par le foie.", "يُطرح هذا الدواء عن طريق الكبد."],
+  ["rein", "كلية", "ʁɛ̃", "n", "m", "", "Les reins filtrent le sang.", "الكليتان تصفّيان الدم."],
+  ["sang", "دم", "sɑ̃", "n", "m", "", "Une prise de sang est nécessaire.", "يلزم سحب عيّنة دم."],
+  ["os", "عظم", "ɔs", "n", "m", "=", "Le calcium est bon pour les os.", "الكالسيوم مفيد للعظام."],
+]);
+
+G('symptomes', 'a1', [
+  ["douleur", "ألم", "du.lœʁ", "n", "f", "", "Où avez-vous la douleur ?", "أين تشعر بالألم؟"],
+  ["fièvre", "حمّى", "fjɛvʁ", "n", "f", "", "L'enfant a de la fièvre depuis hier.", "الطفل محموم منذ أمس."],
+  ["toux", "سعال", "tu", "n", "f", "=", "Il a une toux sèche.", "لديه سعال جاف."],
+  ["rhume", "زكام", "ʁym", "n", "m", "", "C'est un simple rhume.", "إنه زكام بسيط."],
+  ["mal de tête", "صداع", "mal də tɛt", "n", "m", "maux de tête", "J'ai souvent des maux de tête.", "يصيبني الصداع كثيرًا."],
+  ["nausée", "غثيان", "no.ze", "n", "f", "", "Ce traitement peut provoquer des nausées.", "قد يسبب هذا العلاج غثيانًا."],
+  ["vomissement", "قيء", "vɔ.mis.mɑ̃", "n", "m", "", "Il a des vomissements depuis ce matin.", "يتقيأ منذ الصباح."],
+  ["diarrhée", "إسهال", "dja.ʁe", "n", "f", "", "En cas de diarrhée, buvez beaucoup d'eau.", "في حالة الإسهال، اشرب ماءً كثيرًا."],
+  ["constipation", "إمساك", "kɔ̃s.ti.pa.sjɔ̃", "n", "f", "", "La constipation est un effet indésirable fréquent.", "الإمساك أثر جانبي شائع."],
+  ["vertige", "دوار", "vɛʁ.tiʒ", "n", "m", "", "J'ai des vertiges quand je me lève.", "أشعر بالدوار حين أقف."],
+  ["fatigue", "تعب", "fa.tiɡ", "n", "f", "", "Une grande fatigue depuis une semaine.", "تعب شديد منذ أسبوع."],
+  ["démangeaison", "حكّة", "de.mɑ̃.ʒɛ.zɔ̃", "n", "f", "", "J'ai des démangeaisons sur le bras.", "عندي حكّة في الذراع."],
+  ["brûlure", "حرق / حرقة", "bʁy.lyʁ", "n", "f", "", "Une brûlure d'estomac après le repas.", "حرقة في المعدة بعد الأكل."],
+  ["allergie", "حساسية", "a.lɛʁ.ʒi", "n", "f", "", "Vous avez une allergie connue ?", "هل لديك حساسية معروفة؟"],
+  ["infection", "عدوى", "ɛ̃.fɛk.sjɔ̃", "n", "f", "", "Le médecin a parlé d'une infection.", "تحدث الطبيب عن عدوى."],
+  ["inflammation", "التهاب", "ɛ̃.fla.ma.sjɔ̃", "n", "f", "", "Une inflammation de la gorge.", "التهاب في الحلق."],
+  ["saignement", "نزيف", "sɛɲ.mɑ̃", "n", "m", "", "En cas de saignement, consultez un médecin.", "في حالة النزيف، استشر طبيبًا."],
+  ["éruption cutanée", "طفح جلدي", "e.ʁyp.sjɔ̃ ky.ta.ne", "n", "f", "éruptions cutanées", "Une éruption cutanée est apparue.", "ظهر طفح جلدي."],
+]);
+
+G('maladies', 'a2', [
+  ["grippe", "إنفلونزا", "ɡʁip", "n", "f", "", "C'est la saison de la grippe.", "إنه موسم الإنفلونزا."],
+  ["diabète", "السكري", "dja.bɛt", "n", "m", "", "Mon père a du diabète.", "أبي مصاب بالسكري."],
+  ["hypertension artérielle", "ارتفاع ضغط الدم", "i.pɛʁ.tɑ̃.sjɔ̃ aʁ.te.ʁjɛl", "n", "f", "=", "Elle suit un traitement pour l'hypertension.", "تتبع علاجًا لارتفاع الضغط."],
+  ["asthme", "الربو", "asm", "n", "m", "", "Il a de l'asthme depuis l'enfance.", "يعاني الربو منذ الطفولة."],
+  ["paludisme", "الملاريا", "pa.ly.dism", "n", "m", "", "Le paludisme est transmis par les moustiques.", "تنتقل الملاريا عن طريق البعوض."],
+  ["angine", "التهاب الحلق واللوزتين", "ɑ̃.ʒin", "n", "f", "", "Le médecin a diagnostiqué une angine.", "شخّص الطبيب التهاب اللوزتين."],
+  ["otite", "التهاب الأذن", "ɔ.tit", "n", "f", "", "Les enfants ont souvent des otites.", "يصاب الأطفال كثيرًا بالتهاب الأذن."],
+  ["gastro-entérite", "التهاب المعدة والأمعاء", "ɡas.tʁo.ɑ̃.te.ʁit", "n", "f", "", "La gastro-entérite provoque diarrhée et vomissements.", "يسبب التهاب المعدة والأمعاء إسهالًا وقيئًا."],
+  ["anémie", "فقر الدم", "a.ne.mi", "n", "f", "", "Une anémie peut causer de la fatigue.", "قد يسبب فقر الدم تعبًا."],
+  ["hépatite", "التهاب الكبد", "e.pa.tit", "n", "f", "", "Le vaccin protège contre l'hépatite B.", "يحمي اللقاح من التهاب الكبد ب."],
+  ["tuberculose", "السل", "ty.bɛʁ.ky.loz", "n", "f", "", "La tuberculose se soigne avec un long traitement.", "يُعالج السل بعلاج طويل."],
+]);
+
+G('formes', 'a1', [
+  ["médicament", "دواء", "me.di.ka.mɑ̃", "n", "m", "", "Ce médicament est sur ordonnance.", "هذا الدواء يُصرف بوصفة."],
+  ["comprimé", "قرص", "kɔ̃.pʁi.me", "n", "m", "", "Une boîte de trente comprimés.", "علبة من ثلاثين قرصًا."],
+  ["comprimé effervescent", "قرص فوّار", "kɔ̃.pʁi.me e.fɛ.ʁɛ.sɑ̃", "n", "m", "comprimés effervescents", "Dissoudre le comprimé effervescent dans l'eau.", "يُذاب القرص الفوّار في الماء."],
+  ["gélule", "كبسولة", "ʒe.lyl", "n", "f", "", "Avalez la gélule sans la croquer.", "ابلع الكبسولة دون مضغها."],
+  ["sirop", "شراب", "si.ʁo", "n", "m", "", "Un sirop contre la toux.", "شراب للسعال."],
+  ["suspension buvable", "معلّق يُشرب", "sys.pɑ̃.sjɔ̃ by.vabl", "n", "f", "suspensions buvables", "Agiter la suspension buvable avant emploi.", "يُرجّ المعلّق قبل الاستعمال."],
+  ["pommade", "مرهم", "pɔ.mad", "n", "f", "", "Appliquer la pommade deux fois par jour.", "يُدهن المرهم مرتين في اليوم."],
+  ["crème", "كريم", "kʁɛm", "n", "f", "", "Une crème hydratante.", "كريم مرطّب."],
+  ["gel", "جل", "ʒɛl", "n", "m", "", "Un gel pour les douleurs musculaires.", "جل لآلام العضلات."],
+  ["collyre", "قطرة عين", "kɔ.liʁ", "n", "m", "", "Le collyre se conserve un mois après ouverture.", "تُحفظ قطرة العين شهرًا بعد الفتح."],
+  ["gouttes", "قطرات", "ɡut", "n", "f", "=", "Des gouttes pour les oreilles.", "قطرات للأذنين.", { plOnly: true }],
+  ["suppositoire", "تحميلة", "sy.pɔ.zi.twaʁ", "n", "m", "", "Le suppositoire est pour les enfants.", "التحميلة للأطفال."],
+  ["sachet", "كيس (مسحوق)", "sa.ʃɛ", "n", "m", "", "Verser le sachet dans un verre d'eau.", "يُفرغ الكيس في كوب ماء."],
+  ["ampoule", "أمبولة", "ɑ̃.pul", "n", "f", "", "Une boîte de dix ampoules.", "علبة من عشر أمبولات."],
+  ["injection", "حقنة", "ɛ̃.ʒɛk.sjɔ̃", "n", "f", "", "L'injection est faite par l'infirmier.", "يُعطي الممرض الحقنة."],
+  ["solution", "محلول", "sɔ.ly.sjɔ̃", "n", "f", "", "Une solution pour bain de bouche.", "محلول لغسول الفم."],
+  ["spray nasal", "بخاخ أنفي", "spʁɛ na.zal", "n", "m", "sprays nasaux", "Un spray nasal pour le nez bouché.", "بخاخ أنفي للأنف المسدود."],
+  ["inhalateur", "جهاز استنشاق", "i.na.la.tœʁ", "n", "m", "", "L'inhalateur est utilisé contre l'asthme.", "يُستعمل جهاز الاستنشاق للربو."],
+  ["patch", "لصقة", "patʃ", "n", "m", "patchs", "Le patch se colle sur la peau.", "تُلصق اللصقة على الجلد."],
+  ["pansement", "ضماد", "pɑ̃s.mɑ̃", "n", "m", "", "Changez le pansement chaque jour.", "غيّر الضماد كل يوم."],
+]);
+
+G('ordonnance', 'a1', [
+  ["pharmacie", "صيدلية", "faʁ.ma.si", "n", "f", "", "La pharmacie de garde est ouverte.", "صيدلية المناوبة مفتوحة."],
+  ["pharmacien", "صيدلي", "faʁ.ma.sjɛ̃", "n", "m", "", "Le pharmacien vérifie l'ordonnance.", "الصيدلي يتحقق من الوصفة.", { fem: "pharmacienne" }],
+  ["préparateur", "مساعد صيدلي", "pʁe.pa.ʁa.tœʁ", "n", "m", "", "Le préparateur range les commandes.", "المساعد يرتب الطلبيات.", { fem: "préparatrice" }],
+  ["ordonnance", "وصفة طبية", "ɔʁ.dɔ.nɑ̃s", "n", "f", "", "Ce médicament est délivré sur ordonnance.", "يُصرف هذا الدواء بوصفة طبية."],
+  ["médecin", "طبيب", "med.sɛ̃", "n", "m", "", "Le médecin a prescrit un sirop.", "وصف الطبيب شرابًا."],
+  ["prescription", "وصف (الدواء)", "pʁɛs.kʁip.sjɔ̃", "n", "f", "", "Respectez la prescription du médecin.", "التزم بما وصفه الطبيب."],
+  ["prescrire", "يصف (دواءً)", "pʁɛs.kʁiʁ", "v", "", "", "Le médecin prescrit un antibiotique.", "يصف الطبيب مضادًا حيويًا."],
+  ["posologie", "نظام الجرعات", "po.zɔ.lɔ.ʒi", "n", "f", "", "La posologie est indiquée sur l'ordonnance.", "نظام الجرعات مكتوب في الوصفة."],
+  ["dosage", "عيار / تركيز", "do.zaʒ", "n", "m", "", "Ce médicament existe en deux dosages.", "هذا الدواء متوفر بعيارين."],
+  ["notice", "النشرة الداخلية", "nɔ.tis", "n", "f", "", "Lisez attentivement la notice.", "اقرأ النشرة بانتباه."],
+  ["boîte", "علبة", "bwat", "n", "f", "", "Il reste deux boîtes en stock.", "بقيت علبتان في المخزون."],
+  ["flacon", "قارورة", "fla.kɔ̃", "n", "m", "", "Un flacon de 125 mL.", "قارورة 125 مل."],
+  ["tube", "أنبوب", "tyb", "n", "m", "", "Un tube de pommade de 30 g.", "أنبوب مرهم 30 غرامًا."],
+  ["plaquette", "شريط أقراص", "pla.kɛt", "n", "f", "", "La boîte contient trois plaquettes.", "تحتوي العلبة على ثلاثة أشرطة."],
+  ["générique", "دواء جنيس", "ʒe.ne.ʁik", "n", "m", "", "Le générique contient la même substance active.", "الجنيس يحتوي على المادة الفعالة نفسها."],
+  ["princeps", "الدواء الأصلي", "pʁɛ̃.sɛps", "n", "m", "=", "Le princeps est plus cher que le générique.", "الدواء الأصلي أغلى من الجنيس."],
+  ["DCI", "الاسم العلمي الدولي", "de.se.i", "n", "f", "=", "La DCI est le nom de la substance active.", "الاسم العلمي الدولي هو اسم المادة الفعالة."],
+  ["substance active", "المادة الفعالة", "syp.stɑ̃s ak.tiv", "n", "f", "substances actives", "Quelle est la substance active ?", "ما هي المادة الفعالة؟"],
+  ["laboratoire", "شركة الأدوية / المختبر", "la.bɔ.ʁa.twaʁ", "n", "m", "", "Le nom du laboratoire est sur la boîte.", "اسم الشركة مكتوب على العلبة."],
+  ["traitement", "علاج", "tʁɛt.mɑ̃", "n", "m", "", "Le traitement dure dix jours.", "يستمر العلاج عشرة أيام."],
+  ["renouvelable", "قابل للتجديد", "ʁə.nu.vlabl", "adj", "", "", "Ordonnance renouvelable trois fois.", "وصفة قابلة للتجديد ثلاث مرات."],
+]);
+
+G('unites', 'a1', [
+  ["milligramme", "مليغرام (mg)", "mi.li.ɡʁam", "n", "m", "", "Un comprimé de 500 milligrammes.", "قرص 500 مليغرام."],
+  ["gramme", "غرام (g)", "ɡʁam", "n", "m", "", "Un tube de 20 grammes.", "أنبوب 20 غرامًا."],
+  ["microgramme", "ميكروغرام (µg)", "mi.kʁo.ɡʁam", "n", "m", "", "La dose est exprimée en microgrammes.", "يُعبَّر عن الجرعة بالميكروغرام."],
+  ["millilitre", "مليلتر (mL)", "mi.li.litʁ", "n", "m", "", "Un flacon de 150 millilitres.", "قارورة 150 مليلترًا."],
+  ["litre", "لتر", "litʁ", "n", "m", "", "Boire un litre et demi d'eau.", "شرب لتر ونصف من الماء."],
+  ["cuillère à café", "ملعقة صغيرة (5 مل)", "kɥi.jɛʁ a ka.fe", "n", "f", "cuillères à café", "Une cuillère à café correspond à 5 mL.", "الملعقة الصغيرة تساوي 5 مل."],
+  ["cuillère à soupe", "ملعقة كبيرة (15 مل)", "kɥi.jɛʁ a sup", "n", "f", "cuillères à soupe", "Une cuillère à soupe correspond à 15 mL.", "الملعقة الكبيرة تساوي 15 مل."],
+  ["unité internationale", "وحدة دولية (UI)", "y.ni.te ɛ̃.tɛʁ.na.sjɔ.nal", "n", "f", "unités internationales", "La vitamine D est dosée en unités internationales.", "يُقاس فيتامين د بالوحدات الدولية."],
+  ["pour cent", "بالمئة (%)", "puʁ sɑ̃", "expr", "", "", "Une crème à 1 pour cent.", "كريم بتركيز 1٪."],
+  ["concentration", "تركيز", "kɔ̃.sɑ̃.tʁa.sjɔ̃", "n", "f", "", "La concentration est de 250 mg par 5 mL.", "التركيز 250 مغ لكل 5 مل."],
+  ["dose", "جرعة", "doz", "n", "f", "", "La dose dépend du poids de l'enfant.", "تعتمد الجرعة على وزن الطفل."],
+  ["goutte", "قطرة", "ɡut", "n", "f", "", "Le médecin a indiqué le nombre de gouttes.", "حدّد الطبيب عدد القطرات."],
+]);
+
+G('posologie', 'a2', [
+  ["par voie orale", "عن طريق الفم", "paʁ vwa ɔ.ʁal", "expr", "", "", "Ce médicament se prend par voie orale.", "يؤخذ هذا الدواء عن طريق الفم."],
+  ["à avaler", "للبلع", "a a.va.le", "expr", "", "", "Comprimé à avaler avec un verre d'eau.", "قرص يُبلع مع كوب ماء."],
+  ["à croquer", "للمضغ", "a kʁɔ.ke", "expr", "", "", "Ce comprimé est à croquer.", "هذا القرص يُمضغ."],
+  ["à sucer", "للمصّ", "a sy.se", "expr", "", "", "Pastilles à sucer pour la gorge.", "أقراص استحلاب للحلق."],
+  ["à dissoudre", "للإذابة", "a di.sudʁ", "expr", "", "", "À dissoudre dans un verre d'eau.", "يُذاب في كوب ماء."],
+  ["usage externe", "للاستعمال الخارجي", "y.zaʒ ɛks.tɛʁn", "expr", "", "", "Attention : usage externe uniquement.", "تنبيه: للاستعمال الخارجي فقط."],
+  ["application locale", "دهن موضعي", "a.pli.ka.sjɔ̃ lɔ.kal", "n", "f", "applications locales", "Crème pour application locale.", "كريم للدهن الموضعي."],
+  ["à jeun", "على الريق", "a ʒœ̃", "expr", "", "", "À prendre à jeun, le matin.", "يؤخذ على الريق صباحًا."],
+  ["pendant le repas", "أثناء الأكل", "pɑ̃.dɑ̃ lə ʁə.pa", "expr", "", "", "À prendre pendant le repas.", "يؤخذ أثناء الأكل."],
+  ["avant le repas", "قبل الأكل", "a.vɑ̃ lə ʁə.pa", "expr", "", "", "Trente minutes avant le repas.", "قبل الأكل بثلاثين دقيقة."],
+  ["après le repas", "بعد الأكل", "a.pʁɛ lə ʁə.pa", "expr", "", "", "Un comprimé après le repas du soir.", "قرص بعد عشاء المساء."],
+  ["matin et soir", "صباحًا ومساءً", "ma.tɛ̃ e swaʁ", "expr", "", "", "Une application matin et soir.", "دهنة صباحًا ومساءً."],
+  ["toutes les huit heures", "كل ثماني ساعات", "tut le ɥi.t‿œʁ", "expr", "", "", "Le médecin a écrit : toutes les huit heures.", "كتب الطبيب: كل ثماني ساعات."],
+  ["pendant cinq jours", "لمدة خمسة أيام", "pɑ̃.dɑ̃ sɛ̃ ʒuʁ", "expr", "", "", "Traitement pendant cinq jours.", "علاج لمدة خمسة أيام."],
+  ["Agiter avant emploi.", "رجّ قبل الاستعمال.", "a.ʒi.te a.vɑ̃.t‿ɑ̃.plwa", "expr", "", "", "Sirop : agiter avant emploi.", "شراب: يُرجّ قبل الاستعمال."],
+  ["Ne pas dépasser la dose prescrite.", "لا تتجاوز الجرعة الموصوفة.", "nə pa de.pa.se la doz pʁɛs.kʁit", "expr", "", "", "Attention : ne pas dépasser la dose prescrite.", "تنبيه: لا تتجاوز الجرعة الموصوفة."],
+]);
+
+G('precautions', 'a2', [
+  ["contre-indication", "مانع استعمال", "kɔ̃.tʁɛ̃.di.ka.sjɔ̃", "n", "f", "contre-indications", "Lisez les contre-indications dans la notice.", "اقرأ موانع الاستعمال في النشرة."],
+  ["effets indésirables", "آثار غير مرغوب فيها", "e.fɛ.z‿ɛ̃.de.zi.ʁabl", "n", "m", "=", "Les effets indésirables sont rares.", "الآثار غير المرغوب فيها نادرة.", { plOnly: true }],
+  ["précautions d'emploi", "احتياطات الاستعمال", "pʁe.ko.sjɔ̃ dɑ̃.plwa", "n", "f", "=", "Voir les précautions d'emploi.", "انظر احتياطات الاستعمال.", { plOnly: true }],
+  ["interaction médicamenteuse", "تداخل دوائي", "ɛ̃.tɛ.ʁak.sjɔ̃ me.di.ka.mɑ̃.tøz", "n", "f", "interactions médicamenteuses", "Signalez vos autres traitements : risque d'interaction médicamenteuse.", "أخبر عن علاجاتك الأخرى: خطر تداخل دوائي."],
+  ["grossesse", "حمل", "ɡʁo.sɛs", "n", "f", "", "Déconseillé pendant la grossesse.", "غير منصوح به أثناء الحمل."],
+  ["allaitement", "رضاعة طبيعية", "a.lɛt.mɑ̃", "n", "m", "", "Demandez conseil en cas d'allaitement.", "استشر في حالة الرضاعة."],
+  ["somnolence", "نعاس", "sɔm.nɔ.lɑ̃s", "n", "f", "", "Ce médicament peut provoquer une somnolence.", "قد يسبب هذا الدواء نعاسًا."],
+  ["surdosage", "جرعة زائدة", "syʁ.do.zaʒ", "n", "m", "", "En cas de surdosage, appelez un médecin.", "في حالة الجرعة الزائدة، اتصل بطبيب."],
+  ["risque", "خطر", "ʁisk", "n", "m", "", "Il y a un risque d'allergie.", "هناك خطر حساسية."],
+  ["déconseillé", "غير منصوح به", "de.kɔ̃.se.je", "adj", "", "", "Déconseillé aux enfants de moins de six ans.", "غير منصوح به للأطفال دون ست سنوات.", { fem: "déconseillée" }],
+  ["Tenir hors de portée des enfants.", "يُحفظ بعيدًا عن متناول الأطفال.", "tə.niʁ ɔʁ də pɔʁ.te de.z‿ɑ̃.fɑ̃", "expr", "", "", "Tenir hors de portée et de la vue des enfants.", "يُحفظ بعيدًا عن متناول الأطفال وأنظارهم."],
+  ["Demandez conseil à votre médecin.", "استشر طبيبك.", "də.mɑ̃.de kɔ̃.sɛj a vɔ.tʁə med.sɛ̃", "expr", "", "", "En cas de doute, demandez conseil à votre médecin.", "عند الشك، استشر طبيبك."],
+]);
+
+G('conservation', 'a2', [
+  ["date de péremption", "تاريخ انتهاء الصلاحية", "dat də pe.ʁɑ̃p.sjɔ̃", "n", "f", "dates de péremption", "Vérifiez la date de péremption.", "تحقق من تاريخ انتهاء الصلاحية."],
+  ["périmé", "منتهي الصلاحية", "pe.ʁi.me", "adj", "", "", "Ce sirop est périmé.", "هذا الشراب منتهي الصلاحية.", { fem: "périmée" }],
+  ["numéro de lot", "رقم التشغيلة", "ny.me.ʁo də lo", "n", "m", "numéros de lot", "Notez le numéro de lot.", "سجّل رقم التشغيلة."],
+  ["à conserver à une température inférieure à 25 °C", "يُحفظ في درجة حرارة أقل من 25°م", "a kɔ̃.sɛʁ.ve a yn tɑ̃.pe.ʁa.tyʁ ɛ̃.fe.ʁjœʁ a vɛ̃t.sɛ̃k de.ɡʁe", "expr", "", "", "À conserver à une température inférieure à 25 °C.", "يُحفظ في درجة حرارة أقل من 25°م."],
+  ["au réfrigérateur", "في الثلاجة", "o ʁe.fʁi.ʒe.ʁa.tœʁ", "expr", "", "", "À conserver au réfrigérateur, entre 2 et 8 °C.", "يُحفظ في الثلاجة بين 2 و8°م."],
+  ["à l'abri de la lumière", "بعيدًا عن الضوء", "a la.bʁi də la ly.mjɛʁ", "expr", "", "", "Conserver à l'abri de la lumière.", "يُحفظ بعيدًا عن الضوء."],
+  ["à l'abri de l'humidité", "بعيدًا عن الرطوبة", "a la.bʁi də ly.mi.di.te", "expr", "", "", "Conserver à l'abri de l'humidité.", "يُحفظ بعيدًا عن الرطوبة."],
+  ["après ouverture", "بعد الفتح", "a.pʁɛ.z‿u.vɛʁ.tyʁ", "expr", "", "", "À utiliser dans le mois après ouverture.", "يُستعمل خلال شهر بعد الفتح."],
+  ["température ambiante", "حرارة الغرفة", "tɑ̃.pe.ʁa.tyʁ ɑ̃.bjɑ̃t", "n", "f", "=", "Conserver à température ambiante.", "يُحفظ في حرارة الغرفة."],
+  ["Ne pas congeler.", "لا يُجمَّد.", "nə pa kɔ̃ʒ.le", "expr", "", "", "Vaccin : ne pas congeler.", "لقاح: لا يُجمَّد."],
+]);
+
+G('comptoir', 'a1', [
+  ["Je peux vous aider ?", "هل أستطيع مساعدتك؟", "ʒə pø vu.z‿e.de", "expr", "", "", "Bonjour madame, je peux vous aider ?", "صباح الخير يا سيدتي، هل أساعدك؟"],
+  ["Vous avez une ordonnance ?", "هل لديك وصفة؟", "vu.z‿a.ve yn ɔʁ.dɔ.nɑ̃s", "expr", "", "", "Pour ce médicament, vous avez une ordonnance ?", "لهذا الدواء، هل لديك وصفة؟"],
+  ["Je vais vérifier le stock.", "سأتحقق من المخزون.", "ʒə vɛ ve.ʁi.fje lə stɔk", "expr", "", "", "Un instant, je vais vérifier le stock.", "لحظة، سأتحقق من المخزون."],
+  ["Nous ne l'avons pas en stock.", "ليس متوفرًا لدينا.", "nu nə la.vɔ̃ pa ɑ̃ stɔk", "expr", "", "", "Désolé, nous ne l'avons pas en stock.", "آسف، ليس متوفرًا لدينا."],
+  ["Je peux le commander pour demain.", "يمكنني طلبه ليصل غدًا.", "ʒə pø lə kɔ.mɑ̃.de puʁ də.mɛ̃", "expr", "", "", "Je peux le commander pour demain matin.", "يمكنني طلبه ليصل صباح الغد."],
+  ["Il faut demander l'avis du médecin.", "يجب أخذ رأي الطبيب.", "il fo d(ə).mɑ̃.de la.vi dy med.sɛ̃", "expr", "", "", "Pour un enfant, il faut demander l'avis du médecin.", "بالنسبة لطفل، يجب أخذ رأي الطبيب."],
+  ["Voici votre monnaie.", "تفضّل الباقي.", "vwa.si vɔ.tʁə mɔ.nɛ", "expr", "", "", "Voici votre monnaie et votre reçu.", "تفضّل الباقي والإيصال."],
+  ["Comment voulez-vous payer ?", "كيف تريد أن تدفع؟", "kɔ.mɑ̃ vu.le vu pe.je", "expr", "", "", "Comment voulez-vous payer : en espèces ou par application ?", "كيف تريد الدفع: نقدًا أم بالتطبيق؟"],
+  ["assurance maladie", "التأمين الصحي", "a.sy.ʁɑ̃s ma.la.di", "n", "f", "assurances maladie", "Vous avez une carte d'assurance maladie ?", "هل لديك بطاقة تأمين صحي؟"],
+  ["remboursement", "تعويض / استرداد", "ʁɑ̃.buʁs.mɑ̃", "n", "m", "", "Le remboursement dépend de votre assurance.", "يعتمد التعويض على تأمينك."],
+  ["pharmacie de garde", "صيدلية المناوبة", "faʁ.ma.si də ɡaʁd", "n", "f", "pharmacies de garde", "Quelle est la pharmacie de garde ce soir ?", "ما صيدلية المناوبة الليلة؟"],
+]);
+
+G('stock', 'a2', [
+  ["fournisseur", "مورّد", "fuʁ.ni.sœʁ", "n", "m", "", "Le fournisseur livre le mardi.", "يسلّم المورّد يوم الثلاثاء."],
+  ["grossiste", "تاجر جملة", "ɡʁo.sist", "n", "mf", "", "Nous commandons chez le grossiste.", "نطلب من تاجر الجملة."],
+  ["commande", "طلبية", "kɔ.mɑ̃d", "n", "f", "", "J'ai passé la commande ce matin.", "أرسلت الطلبية هذا الصباح."],
+  ["bon de commande", "أمر شراء", "bɔ̃ də kɔ.mɑ̃d", "n", "m", "bons de commande", "Signez le bon de commande.", "وقّع أمر الشراء."],
+  ["bon de livraison", "إذن تسليم", "bɔ̃ də li.vʁɛ.zɔ̃", "n", "m", "bons de livraison", "Vérifiez le bon de livraison avec les cartons.", "طابق إذن التسليم مع الكراتين."],
+  ["livraison", "تسليم / توصيل", "li.vʁɛ.zɔ̃", "n", "f", "", "La livraison arrive à dix heures.", "يصل التسليم في العاشرة."],
+  ["facture", "فاتورة", "fak.tyʁ", "n", "f", "", "La facture n'est pas encore payée.", "لم تُدفع الفاتورة بعد."],
+  ["stock", "مخزون", "stɔk", "n", "m", "", "Le stock de paracétamol est bas.", "مخزون الباراسيتامول منخفض."],
+  ["rupture de stock", "نفاد المخزون", "ʁyp.tyʁ də stɔk", "n", "f", "ruptures de stock", "Ce produit est en rupture de stock.", "هذا المنتج نفد من المخزون."],
+  ["inventaire", "جرد", "ɛ̃.vɑ̃.tɛʁ", "n", "m", "", "Nous faisons l'inventaire en fin d'année.", "نقوم بالجرد في آخر السنة."],
+  ["quantité", "كمية", "kɑ̃.ti.te", "n", "f", "", "Quelle quantité voulez-vous ?", "ما الكمية التي تريدها؟"],
+  ["carton", "كرتونة", "kaʁ.tɔ̃", "n", "m", "", "Il manque un carton.", "تنقص كرتونة واحدة."],
+  ["prix unitaire", "سعر الوحدة", "pʁi y.ni.tɛʁ", "n", "m", "prix unitaires", "Le prix unitaire est de 120 ouguiyas.", "سعر الوحدة 120 أوقية."],
+  ["remise", "خصم", "ʁə.miz", "n", "f", "", "Le grossiste nous fait une remise de 5 %.", "يمنحنا تاجر الجملة خصمًا بنسبة 5٪."],
+  ["TVA", "ضريبة القيمة المضافة", "te.ve.a", "n", "f", "=", "Le prix est indiqué hors TVA.", "السعر مكتوب دون احتساب الضريبة."],
+  ["échéance", "تاريخ الاستحقاق", "e.ʃe.ɑ̃s", "n", "f", "", "L'échéance de la facture est le 30 du mois.", "يستحق دفع الفاتورة يوم 30 من الشهر."],
+  ["retour", "إرجاع", "ʁə.tuʁ", "n", "m", "", "Nous faisons un retour des produits périmés.", "نُرجع المنتجات المنتهية الصلاحية."],
+  ["référence", "رمز المنتج / مرجع", "ʁe.fe.ʁɑ̃s", "n", "f", "", "Quelle est la référence du produit ?", "ما رمز المنتج؟"],
+]);
+
+const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const seen = new Set();
+export const VOCAB = rows.map((w) => {
+  let id = slug(w.fr);
+  while (seen.has(id)) id += '-2';
+  seen.add(id);
+  return { id, ...w, domain: TOPICS[w.topic].domain };
+});
+export const VOCAB_BY_ID = Object.fromEntries(VOCAB.map((w) => [w.id, w]));

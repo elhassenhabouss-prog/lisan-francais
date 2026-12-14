@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لِسان | LISAN — Le français à votre portée</title>
+<meta name="description" content="لِسان: تعلّم الفرنسية من الصفر بالعربية، من الحروف إلى A2، مع مسار للفرنسية الصيدلانية ومراجعة متباعدة. يعمل دون اتصال.">
+<meta name="theme-color" content="#14110F">
+<meta name="color-scheme" content="dark light">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="preload" href="assets/fonts/alexandria-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+<script>
+  // تطبيق المظهر قبل الرسم لتجنّب الوميض
+  try { const s = JSON.parse(localStorage.getItem('lisan.v1') || '{}').settings || {}; const d = s.theme === 'dark' || (s.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.dataset.theme = d ? 'dark' : 'light'; if (s.ui === 'fr') { document.documentElement.lang = 'fr'; document.documentElement.dir = 'ltr'; } } catch (e) {}
+</script>
+</head>
+<body>
+<a class="skip" href="#view">تخطَّ إلى المحتوى</a>
+<header class="topbar">
+  <a class="brand" id="brand" href="#/" aria-label="لِسان — الرئيسية"></a>
+  <div class="top-actions"><span class="lvl-chip" id="lvl" dir="ltr"></span><a class="icon-btn" id="setBtn" href="#/settings"></a></div>
+</header>
+<nav class="nav" id="nav" aria-label="التنقل الرئيسي"></nav>
+<main id="view" tabindex="-1"></main>
+<noscript><p style="padding:2rem">يحتاج لِسان إلى تفعيل JavaScript.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
